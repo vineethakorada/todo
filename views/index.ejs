@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>✅ To-Do List</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    h1 { color: #2c3e50; }
+    form { margin-bottom: 20px; }
+    input { padding: 10px; }
+    button { padding: 10px; margin-left: 5px; }
+    li { margin: 10px 0; list-style: none; }
+    .done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <h1>✅ To-Do List</h1>
+
+  <form action="/add" method="POST">
+    <input type="text" name="text" placeholder="Add a new task..." required>
+    <button type="submit">➕ Add</button>
+  </form>
+
+  <ul>
+    <% tasks.forEach(task => { %>
+      <li>
+        <form action="/toggle/<%= task._id %>" method="POST" style="display:inline;">
+          <button type="submit"><%= task.completed ? "☑️" : "⬜" %></button>
+        </form>
+        <span class="<%= task.completed ? 'done' : '' %>"><%= task.text %></span>
+        <form action="/delete/<%= task._id %>" method="POST" style="display:inline;">
+          <button type="submit">🗑️</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>
